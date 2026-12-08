@@ -29,11 +29,61 @@ body {
     var(--bg);
 }
 
+.tape-backdrop {
+  position: fixed;
+  z-index: 0;
+  top: 14vh;
+  right: max(3vw, calc((100vw - 1360px) / 2));
+  width: clamp(360px, 48vw, 700px);
+  aspect-ratio: 1.42;
+  padding: 11px 11px 43px;
+  border: 1px solid rgba(255, 231, 192, .42);
+  border-radius: 5px;
+  background: linear-gradient(145deg, #ddc69e, #8b7051);
+  opacity: .48;
+  pointer-events: none;
+  transform: rotate(5deg);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, .52), 0 0 0 1px rgba(255, 255, 255, .08);
+}
+.tape-backdrop img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  object-fit: cover;
+  object-position: 42% center;
+  filter: brightness(.7) saturate(.72) sepia(.14) contrast(1.06);
+}
+.tape-backdrop-sticker {
+  position: absolute;
+  top: -13px;
+  right: 24px;
+  padding: 8px 13px;
+  color: #281d1a;
+  background: #dc9366;
+  border: 1px solid rgba(71, 46, 34, .45);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  transform: rotate(7deg);
+}
+.tape-backdrop-caption {
+  position: absolute;
+  bottom: 14px;
+  left: 22px;
+  color: #382a20;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 1.8px;
+}
+
 button, input { font: inherit; }
 button { color: inherit; }
 button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--purple-bright); outline-offset: 3px; }
 
-.app-shell { width: min(1120px, calc(100% - 64px)); margin: 0 auto; }
+.app-shell { position: relative; z-index: 1; width: min(1120px, calc(100% - 64px)); margin: 0 auto; }
 .topbar { height: 83px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #fbf9ff; font-family: Manrope, sans-serif; font-size: 21px; font-weight: 800; letter-spacing: -1.2px; }
 .brand-mark { width: 33px; height: 33px; display: grid; place-items: center; border-radius: 10px; color: #17121e; background: var(--purple-bright); }
@@ -65,7 +115,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .setup-copy > p { max-width: 350px; margin: 0 0 22px; color: #aaa5b0; font-size: 13px; line-height: 1.7; }
 .setup-benefit { display: flex; align-items: center; gap: 9px; margin-top: 12px; color: #b7b0be; font-size: 10px; }
 .setup-benefit svg { color: var(--purple-bright); }
-.setup-card { display: grid; gap: 12px; padding: 23px; border: 1px solid var(--border); border-radius: 16px; background: rgba(25, 23, 29, .9); box-shadow: 0 20px 70px rgba(0,0,0,.16); }
+.setup-card { display: grid; gap: 12px; padding: 23px; border: 1px solid var(--border); border-radius: 16px; background: rgba(25, 23, 29, .72); backdrop-filter: blur(12px) saturate(1.12); box-shadow: 0 20px 70px rgba(0,0,0,.2); }
 .player-name-input { width: 100%; height: 45px; padding: 0 13px; color: #f5f0fa; background: #121116; border: 1px solid rgba(255,255,255,.1); border-radius: 9px; font-size: 12px; transition: border-color .2s; }
 .player-name-input::placeholder { color: #716b77; }
 .player-name-input:focus { border-color: rgba(183,145,244,.6); outline: none; }
@@ -210,6 +260,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 }
 
 @media (max-width: 760px) {
+  .tape-backdrop { top: 28vh; right: -19vw; width: min(84vw, 450px); opacity: .25; }
   .app-shell { width: min(100% - 36px, 540px); }
   .topbar { height: 69px; }
   .intro { padding: 37px 0 30px; }

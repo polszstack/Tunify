@@ -654,7 +654,13 @@ function App() {
   const secondsLabel = `0:${String(remaining).padStart(2, "0")}`;
 
   return (
-    <main className="app-shell">
+    <>
+      <div className="tape-backdrop" aria-hidden="true">
+        <img src="/images/vintage-cassette-radio.jpg" alt="" />
+        <span className="tape-backdrop-sticker">SIDE A</span>
+        <span className="tape-backdrop-caption">TUNIFY ARCHIVE / 001</span>
+      </div>
+      <main className="app-shell">
       <header className="topbar">
         <a className="brand" href="#" onClick={(event) => event.preventDefault()} aria-label="Tunify home">
           <span className="brand-mark"><Icon name="note" size={21} /></span>
@@ -940,7 +946,8 @@ function App() {
         <span className="footer-brand"><Icon name="note" size={14} /> TUNIFY</span>
         <span>ONE TUNE AT A TIME</span>
       </footer>
-    </main>
+      </main>
+    </>
   );
 }
 
