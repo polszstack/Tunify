@@ -648,6 +648,34 @@ function normalize(value) {
     .replace(/[^a-z0-9]/g, "");
 }
 
+function searchDeezerJsonp(searchText) {
+  return new Promise((resolve, reject) => {
+    const callbackName = `tunifyDeezer${Date.now()}${Math.random().toString(36).slice(2)}`;
+    const script = document.createElement("script");
+    const timeoutId = window.setTimeout(() => {
+      cleanup();
+      reject(new Error("Deezer could not be reached. Please try again."));
+    }, 10000);
+
+    function cleanup() {
+      window.clearTimeout(timeoutId);
+      delete window[callbackName];
+      script.remove();
+    }
+
+    window[callbackName] = (result) => {
+      cleanup();
+      resolve(result);
+    };
+    script.onerror = () => {
+      cleanup();
+      reject(new Error("Deezer could not be reached. Please try again."));
+    };
+    script.src = `https://api.deezer.com/search?q=${encodeURIComponent(searchText)}&output=jsonp&callback=${callbackName}`;
+    document.head.appendChild(script);
+  });
+}
+
 function getSongId(song) {
   return `${normalize(song.title)}::${normalize(song.artist)}`;
 }
@@ -859,10 +887,7 @@ function App() {
 
     try {
       const searchText = `${song.title} ${song.artist}`;
-      const query = encodeURIComponent(searchText);
-      const response = await fetch(`/api/deezer/search?q=${query}`);
-      if (!response.ok) throw new Error("Deezer couldn't be reached. Please try again.");
-      const result = await response.json();
+      const result = await searchDeezerJsonp(searchText);
       const candidates = result.data || [];
       const playable = candidates.filter((item) => item.preview);
       if (playable.length === 0) {
@@ -966,7 +991,7 @@ function App() {
   return (
     <>
       <div className="tape-backdrop" aria-hidden="true">
-        <img src="/images/vintage-cassette-radio.jpg" alt="" />
+        <img src={`${import.meta.env.BASE_URL}images/vintage-cassette-radio.jpg`} alt="" />
         <span className="tape-backdrop-sticker">SIDE A</span>
         <span className="tape-backdrop-caption">TUNIFY ARCHIVE / 001</span>
       </div>
