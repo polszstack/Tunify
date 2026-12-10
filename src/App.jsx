@@ -287,6 +287,39 @@ const SONGS = [
   { title: "Imahe", artist: "Magnus Haven", categories: ["opm"] },
   { title: "Hindi Tayo Pwede", artist: "The Juans", categories: ["opm"] },
   { title: "Pano", artist: "Zack Tabudlo", categories: ["opm"] },
+  { title: "Dilaw", artist: "Maki", categories: ["opm", "pop", "2020s"] },
+  { title: "Saan?", artist: "Maki", categories: ["opm", "pop", "2020s"] },
+  { title: "Pagsamo", artist: "Arthur Nery", categories: ["opm", "rnb", "2020s"] },
+  { title: "Isa Lang", artist: "Arthur Nery", categories: ["opm", "rnb", "2020s"] },
+  { title: "Take All the Love", artist: "Arthur Nery", categories: ["opm", "rnb", "2020s"] },
+  { title: "Paraluman", artist: "Adie", categories: ["opm", "pop", "2020s"] },
+  { title: "Mahika", artist: "Adie feat. Janine Berdin", categories: ["opm", "pop", "2020s"] },
+  { title: "Uhaw", artist: "Dilaw", categories: ["opm", "rock", "2020s"] },
+  { title: "Tahanan", artist: "Adie", categories: ["opm", "pop", "2020s"] },
+  { title: "Sa Bawat Sandali", artist: "Amiel Sol", categories: ["opm", "pop", "2020s"] },
+  { title: "Sining", artist: "Dionela feat. Jay R", categories: ["opm", "rnb", "2020s"] },
+  { title: "Marilag", artist: "Dionela", categories: ["opm", "rnb", "2020s"] },
+  { title: "Palagi", artist: "TJ Monterde", categories: ["opm", "pop", "2020s"] },
+  { title: "Binibini", artist: "Zack Tabudlo", categories: ["opm", "pop", "2020s"] },
+  { title: "Habang Buhay", artist: "Zack Tabudlo", categories: ["opm", "pop", "2020s"] },
+  { title: "Para Sa Streets", artist: "Hev Abi", categories: ["opm", "rnb", "2020s"] },
+  { title: "Mahal Pa Rin Kita", artist: "Hev Abi", categories: ["opm", "rnb", "2020s"] },
+  { title: "Pahinga", artist: "Al James", categories: ["opm", "rnb", "2020s"] },
+  { title: "Byahe", artist: "John Roa", categories: ["opm", "pop", "2020s"] },
+  { title: "Magkabilang Mundo", artist: "Jireh Lim", categories: ["opm", "pop", "2020s"] },
+  { title: "Celine", artist: "Arthur Miguel", categories: ["opm", "pop", "2020s"] },
+  { title: "LDR", artist: "Shoti", categories: ["opm", "pop", "2020s"] },
+  { title: "Maharani", artist: "Alamat", categories: ["opm", "pop", "2020s"] },
+  { title: "Sandigan", artist: "Alamat", categories: ["opm", "pop", "2020s"] },
+  { title: "Gusto Nang Umuwi", artist: "Belle Mariano", categories: ["opm", "pop", "2020s"] },
+  { title: "Dam", artist: "SB19", categories: ["opm", "pop", "2020s"] },
+  { title: "Sana", artist: "I Belong to the Zoo", categories: ["opm", "indie", "2010s"] },
+  { title: "Tahanan", artist: "Munimuni", categories: ["opm", "indie", "2010s"] },
+  { title: "Tagpuan", artist: "Moira Dela Torre", categories: ["opm", "pop", "2010s"] },
+  { title: "Malaya", artist: "Moira Dela Torre", categories: ["opm", "pop", "2010s"] },
+  { title: "Paubaya", artist: "Moira Dela Torre", categories: ["opm", "pop", "2020s"] },
+  { title: "Sinta", artist: "Rob Deniel", categories: ["opm", "pop", "2020s"] },
+  { title: "RomCom", artist: "Rob Deniel", categories: ["opm", "pop", "2020s"] },
   { title: "Gabriela", artist: "KATSEYE", categories: ["pop", "dance", "2020s"] },
   { title: "Miles Away", artist: "Ofenbach", categories: ["dance", "pop", "2020s"] },
   { title: "No Stress", artist: "Aya Nakamura", categories: ["pop", "rnb", "2020s"] },
@@ -648,6 +681,10 @@ function normalize(value) {
     .replace(/[^a-z0-9]/g, "");
 }
 
+function getLeadArtist(artist) {
+  return artist.split(/\s+(?:feat(?:uring)?\.?|ft\.?)\s+/i)[0].trim();
+}
+
 function searchDeezerJsonp(searchText) {
   return new Promise((resolve, reject) => {
     const callbackName = `tunifyDeezer${Date.now()}${Math.random().toString(36).slice(2)}`;
@@ -862,6 +899,7 @@ function App() {
   async function startRound() {
     const song = chooseSong();
     if (!song) {
+      setMixSongCount(round);
       setTrack(null);
       setGuess("");
       setFeedback("");
@@ -876,7 +914,6 @@ function App() {
     setMixSongCount(runQueueRef.current.length);
     usedSongsRef.current = [...usedSongsRef.current, getSongId(song)];
     setStatus("loading");
-    setRound((value) => value + 1);
     setGuess("");
     setFeedback("");
     setClueRevealed(false);
@@ -891,13 +928,14 @@ function App() {
       const candidates = result.data || [];
       const playable = candidates.filter((item) => item.preview);
       if (playable.length === 0) {
-        throw new Error("No preview is available for this song right now. Try another round.");
+        if (requestId !== requestIdRef.current) return;
+        return startRound();
       }
 
       const matchingTitles = playable.filter((item) => normalize(item.title).includes(normalize(song.title)));
       const selected = matchingTitles.find((item) => {
         const resultArtist = normalize(item.artist?.name || "");
-        const answerArtist = normalize(song.artist);
+        const answerArtist = normalize(getLeadArtist(song.artist));
         return Boolean(
           resultArtist &&
           answerArtist &&
@@ -905,10 +943,12 @@ function App() {
         );
       });
       if (!selected) {
-        throw new Error("Couldn't find a preview of the original recording. Try another round.");
+        if (requestId !== requestIdRef.current) return;
+        return startRound();
       }
       if (requestId !== requestIdRef.current) return;
       rememberPlayedSong(song);
+      setRound((value) => value + 1);
       setTrack({
         preview: selected.preview,
         cover: selected.album?.cover_medium || selected.album?.cover || "",
