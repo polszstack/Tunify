@@ -249,6 +249,20 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .tip-card strong { color: #eee6f6; font-family: Manrope, sans-serif; font-size: 10px; }
 .tip-card p { margin: 4px 0 0; color: #9d95a4; font-size: 9px; line-height: 1.5; }
 
+.developers-section { margin-top: 28px; padding-top: 26px; border-top: 1px solid var(--border); }
+.developer-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 14px; }
+.developer-heading h2 { margin: 5px 0 0; font-family: Manrope, sans-serif; font-size: 17px; letter-spacing: -.4px; }
+.developer-card { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: center; gap: 20px; padding: 18px; border: 1px solid var(--border); border-radius: 16px; background: rgba(25, 23, 29, .86); }
+.developer-photo { width: 116px; height: 116px; object-fit: cover; object-position: 50% 18%; border: 1px solid rgba(255,255,255,.12); border-radius: 13px; filter: saturate(.78); }
+.developer-copy { min-width: 0; }
+.developer-status { display: inline-flex; align-items: center; gap: 7px; color: #b7c9b5; font-family: var(--mono); font-size: 8px; letter-spacing: .7px; }
+.developer-status span { width: 6px; height: 6px; border-radius: 50%; background: #9ce5a4; box-shadow: 0 0 9px rgba(156, 229, 164, .65); }
+.developer-copy h3 { margin: 9px 0 6px; font-family: Manrope, sans-serif; font-size: 20px; letter-spacing: -.6px; }
+.developer-copy p { max-width: 650px; margin: 0; color: #aaa5b0; font-size: 11px; line-height: 1.65; }
+.developer-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.developer-links a { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 11px; color: #dcd4e5; background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.08); border-radius: 8px; font-size: 9px; text-decoration: none; transition: .18s ease; }
+.developer-links a:hover { color: #e5d2ff; border-color: rgba(183,145,244,.48); background: rgba(171,128,235,.1); transform: translateY(-2px); }
+
 .footer { display: flex; justify-content: space-between; align-items: center; margin: 27px 0 21px; color: #655f6b; font-size: 7px; }
 .footer-heart { color: #d29896; padding-left: 2px; }
 .footer-brand { display: flex; align-items: center; gap: 5px; color: #81798a; font-weight: 500; }
@@ -308,5 +322,10 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
   .player-tag { grid-column: auto; }
   .guess-foot { flex-wrap: wrap; }
   .round-actions { margin-left: auto; }
+  .developer-card { grid-template-columns: 82px minmax(0, 1fr); gap: 13px; padding: 13px; }
+  .developer-photo { width: 82px; height: 82px; }
+  .developer-copy h3 { font-size: 17px; }
+  .developer-copy p { font-size: 9px; }
+  .developer-links a { min-height: 31px; padding: 0 9px; }
   .footer { font-size: 6px; letter-spacing: .55px; }
 }

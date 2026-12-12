@@ -653,6 +653,9 @@ function Icon({ name, size = 20, className = "" }) {
     sparkles: <><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z" /><path d="m19 14 1.2 2.8L23 18l-2.8 1.2L19 22l-1.2-2.8L15 18l2.8-1.2L19 14Z" /></>,
     check: <path d="m5 12 4 4L19 6" />,
     close: <><path d="m18 6-12 12M6 6l12 12" /></>,
+    github: <path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7M15 22v-3.3c.1-1-.3-1.8-.8-2.3 2.7-.3 5.6-1.3 5.6-6A4.7 4.7 0 0 0 18.5 7a4.3 4.3 0 0 0-.1-3.4S17.4 3.3 15 4.9a11.6 11.6 0 0 0-6 0C6.6 3.3 5.6 3.6 5.6 3.6A4.3 4.3 0 0 0 5.5 7a4.7 4.7 0 0 0-1.3 3.4c0 4.7 2.9 5.7 5.6 6-.5.5-.9 1.3-.8 2.3V22" />,
+    linkedin: <><path d="M5 9H2v12h3V9ZM3.5 3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM9 21V9h3v2c1-3 8-3 8 3v7h-3v-6c0-3-5-3-5 0v6H9Z" /></>,
+    mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 7 9-7" /></>,
   };
 
   return (
@@ -1315,6 +1318,30 @@ function App() {
         </aside>
       </section>
       )}
+
+      <section className="developers-section" aria-labelledby="developer-title">
+        <div className="developer-heading">
+          <span className="section-kicker">BEHIND THE MIX</span>
+          <h2 id="developer-title">Built by a developer</h2>
+        </div>
+        <article className="developer-card">
+          <img
+            className="developer-photo"
+            src={`${import.meta.env.BASE_URL}images/john-paul-corre.jpg`}
+            alt="John Paul Corre"
+          />
+          <div className="developer-copy">
+            <span className="developer-status"><span /> Available for opportunities</span>
+            <h3>John Paul Corre</h3>
+            <p>Full-stack developer based in Manila, Philippines. Building thoughtful web experiences with PHP, Vue, TypeScript, Python, and MySQL.</p>
+            <div className="developer-links">
+              <a href="https://github.com/polszstack" target="_blank" rel="noopener noreferrer" aria-label="John Paul Corre on GitHub"><Icon name="github" size={17} /> GitHub</a>
+              <a href="https://www.linkedin.com/in/john-paul-daiz-corre-504006398/" target="_blank" rel="noopener noreferrer" aria-label="John Paul Corre on LinkedIn"><Icon name="linkedin" size={17} /> LinkedIn</a>
+              <a href="mailto:jvanpablo455@gmail.com" aria-label="Email John Paul Corre"><Icon name="mail" size={17} /> Email</a>
+            </div>
+          </div>
+        </article>
+      </section>
 
       <footer className="footer">
         <span>MADE FOR MUSIC LOVERS <span className="footer-heart">♥</span></span>
